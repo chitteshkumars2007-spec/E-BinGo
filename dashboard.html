@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#166534">
+    <title>E-BinGO Live Dashboard</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/dashboard.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">E</div>
+            <div>
+                <p class="brand-name">E-BinGO</p>
+                <p class="brand-caption">Waste Management System</p>
+            </div>
+        </div>
+        <div class="live-status"><span class="live-dot"></span> Live dashboard</div>
+    </header>
+
+    <main class="dashboard">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">OVERVIEW</p>
+                <h1>Waste dashboard</h1>
+                <p class="subtitle">A live view of registered users and collected materials.</p>
+            </div>
+            <p id="last-updated" class="last-updated">Waiting for data</p>
+        </section>
+
+        <p id="loading-message" class="notice loading" role="status">Loading dashboard data...</p>
+        <p id="error-message" class="notice error" role="alert" hidden></p>
+
+        <section class="metric-grid" aria-label="Waste management totals">
+            <article class="metric-card">
+                <p class="metric-label">Total users</p>
+                <p id="total-users" class="metric-value">—</p>
+                <p class="metric-footnote">Registered in E-BinGO</p>
+            </article>
+            <article class="metric-card">
+                <p class="metric-label">Waste collected</p>
+                <p id="total-waste-weight" class="metric-value">—</p>
+                <p class="metric-footnote">Total recorded weight</p>
+            </article>
+            <article class="metric-card">
+                <p class="metric-label">Estimated value</p>
+                <p id="total-estimated-value" class="metric-value">—</p>
+                <p class="metric-footnote">Based on illustrative rates</p>
+            </article>
+            <article class="metric-card">
+                <p class="metric-label">Waste materials</p>
+                <p id="total-waste-materials" class="metric-value">—</p>
+                <p class="metric-footnote">All recorded materials</p>
+            </article>
+        </section>
+
+        <section class="summary-grid">
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">BREAKDOWN</p>
+                        <h2>Waste by category</h2>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Category</th>
+                                <th scope="col">Weight</th>
+                                <th scope="col">Estimated value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="category-summary-body"></tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">CONTRIBUTORS</p>
+                        <h2>User summaries</h2>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">User</th>
+                                <th scope="col">Materials</th>
+                                <th scope="col">Weight</th>
+                                <th scope="col">Estimated value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-summary-body"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel recent-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">LATEST ACTIVITY</p>
+                    <h2>Recent waste records</h2>
+                </div>
+                <span class="refresh-note">Refreshes every 3 seconds</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">User</th>
+                            <th scope="col">Material ID</th>
+                            <th scope="col">Material</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">Price/kg</th>
+                            <th scope="col">Estimated value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-records-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="disclaimer">
+            Estimated values use illustrative category rates and are not guaranteed market prices.
+        </p>
+    </main>
+</body>
+</html>
